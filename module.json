@@ -1,0 +1,33 @@
+{
+  "id": "aa-cairn-bridge",
+  "title": "Automated Animations - Cairn Bridge",
+  "description": "Liga as rolagens de dano do sistema Cairn Compatible ao Automated Animations, disparando animações por reconhecimento de nome. / Bridges Cairn Compatible weapon damage rolls into Automated Animations, triggering animations via name recognition.",
+  "version": "1.0.0",
+  "authors": [],
+  "url": "https://github.com/rwelloso/aa-cairn-bridge",
+  "manifest": "https://github.com/rwelloso/aa-cairn-bridge/releases/latest/download/module.json",
+  "download": "https://github.com/rwelloso/aa-cairn-bridge/releases/latest/download/module.zip",
+  "readme": "https://github.com/rwelloso/aa-cairn-bridge/blob/main/README.md",
+  "bugs": "https://github.com/rwelloso/aa-cairn-bridge/issues",
+  "esmodules": [
+    "scripts/compat.js"
+  ],
+  "relationships": {
+    "requires": [
+      {
+        "id": "autoanimations",
+        "type": "module"
+      }
+    ],
+    "systems": [
+      {
+        "id": "cairn",
+        "type": "system"
+      }
+    ]
+  },
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13.351"
+  }
+}

@@ -1,0 +1,49 @@
+# Baseado no workflow do próprio cairn-compatible, que por sua vez vem de:
+# https://github.com/League-of-Foundry-Developers/FoundryVTT-Module-Template
+name: Release Creation
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # O campo "version" do module.json precisa ser um semver limpo (sem "v"
+      # na frente), mesmo que a tag do git use "v" (ex: tag "v1.0.0" -> version "1.0.0").
+      - name: Compute clean version string (strip leading v from tag)
+        id: version
+        run: echo "value=$(echo '${{ github.event.release.tag_name }}' | sed 's/^v//')" >> "$GITHUB_OUTPUT"
+
+      # Substitui version/manifest/download no module.json pelos valores reais
+      # deste repositório e desta release — não precisa editar isso à mão.
+      - name: Substitute version, manifest and download links
+        uses: microsoft/variable-substitution@v1
+        with:
+          files: "module.json"
+        env:
+          version: ${{ steps.version.outputs.value }}
+          manifest: https://github.com/${{ github.repository }}/releases/latest/download/module.json
+          download: https://github.com/${{ github.repository }}/releases/download/${{ github.event.release.tag_name }}/module.zip
+
+      # Empacota tudo que o módulo precisa
+      - run: zip -r ./module.zip module.json scripts/ README.md LICENSE CHANGELOG.md
+
+      # Anexa module.json e module.zip na release
+      - name: Update Release with Files
+        uses: ncipollo/release-action@v1
+        with:
+          allowUpdates: true
+          name: ${{ github.event.release.name }}
+          draft: false
+          prerelease: false
+          token: ${{ secrets.GITHUB_TOKEN }}
+          artifacts: "./module.json, ./module.zip"
+          tag: ${{ github.event.release.tag_name }}
+          body: ${{ github.event.release.body }}
