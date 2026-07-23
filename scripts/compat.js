@@ -37,11 +37,26 @@ Hooks.once("ready", async () => {
     // que originou a chamada, em vez de actor.getActiveTokens()[0].
     const token = actor?.getActiveTokens?.()[0];
 
+    // Cairn não manda o id do item pro clique do botão, só o nome (dataset.label),
+    // então buscamos o Item real no actor por nome. Isso é necessário pra que o
+    // autoanimations encontre a configuração por item (item.flags.autoanimations) —
+    // um pseudo-item {name} não tem flags, então só um match no menu global
+    // funcionaria, e a maioria dos usuários configura por item, não globalmente.
+    // ponytail: se o actor tiver dois itens com o mesmo nome, pega o primeiro
+    // encontrado. Upgrade: exigir nomes únicos de item ou usar id, se o
+    // cairn-compatible passar a expor um no futuro.
+    const realItem = actor?.items?.find((i) => i.name === itemName) ?? { name: itemName };
+
     if (token && itemName) {
+      // Array.from() aqui é obrigatório: passar o Set de game.user.targets direto
+      // aciona um bug de ordem de propriedades no próprio playAnimation() do
+      // autoanimations (o "...options" no final sobrescreve a conversão pra Array
+      // que ele mesmo tinha acabado de fazer), o que quebra a checagem de alvo em
+      // traffic-cop.js e nunca toca a animação.
       window.AutomatedAnimations.playAnimation(
         token,
-        { name: itemName },
-        { targets: game.user.targets }
+        realItem,
+        { targets: Array.from(game.user.targets) }
       );
     }
 
