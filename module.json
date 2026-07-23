@@ -2,7 +2,7 @@
   "id": "aa-cairn-bridge",
   "title": "Automated Animations - Cairn Bridge",
   "description": "Liga as rolagens de dano do sistema Cairn Compatible ao Automated Animations, disparando animações por reconhecimento de nome. / Bridges Cairn Compatible weapon damage rolls into Automated Animations, triggering animations via name recognition.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "authors": [],
   "url": "https://github.com/rwelloso/aa-cairn-bridge",
   "manifest": "https://github.com/rwelloso/aa-cairn-bridge/releases/latest/download/module.json",
@@ -16,7 +16,26 @@
     "requires": [
       {
         "id": "autoanimations",
-        "type": "module"
+        "type": "module",
+        "reason": "Módulo que toca as animações. / The module that actually plays the animations."
+      },
+      {
+        "id": "sequencer",
+        "type": "module",
+        "manifest": "https://github.com/fantasycalendar/FoundryVTT-Sequencer/releases/latest/download/module.json",
+        "reason": "Dependência obrigatória do autoanimations. / Required dependency of autoanimations."
+      },
+      {
+        "id": "socketlib",
+        "type": "module",
+        "reason": "Dependência obrigatória do autoanimations. / Required dependency of autoanimations."
+      }
+    ],
+    "recommends": [
+      {
+        "id": "JB2A_DnD5e",
+        "type": "module",
+        "reason": "Pacote gratuito de animações que o Automated Animations reproduz. / Free animation pack that Automated Animations plays."
       }
     ],
     "systems": [

@@ -56,11 +56,17 @@ https://github.com/rwelloso/aa-cairn-bridge/releases/latest/download/module.json
 
 
 
-Ative junto com `autoanimations` num mundo com o sistema `cairn`, e configure as animações
-normalmente no menu de Automatic Recognition do Automated Animations, casando pelo nome do item
-(ex: "Adaga", "Espada"). / Enable alongside `autoanimations` in a world running the `cairn` system,
-and configure animations as usual in Automated Animations' Automatic Recognition menu, matching by
-item name (e.g. "Dagger", "Sword").
+O Foundry vai perguntar se você quer instalar as dependências junto (`autoanimations`, `sequencer`,
+`socketlib` e o pacote gratuito de animações `JB2A_DnD5e`) — aceite todas. Se você já tem o
+`jb2a_patreon` (pago, via Patreon), ele também funciona; não precisa dos dois. / Foundry will ask if
+you want to install the dependencies together (`autoanimations`, `sequencer`, `socketlib`, and the
+free animation pack `JB2A_DnD5e`) — accept all of them. If you already have `jb2a_patreon` (paid, via
+Patreon), that works too; you don't need both.
+
+Ative tudo num mundo com o sistema `cairn`, e configure as animações normalmente no menu de
+Automatic Recognition do Automated Animations, casando pelo nome do item (ex: "Adaga", "Espada"). /
+Enable everything in a world running the `cairn` system, and configure animations as usual in
+Automated Animations' Automatic Recognition menu, matching by item name (e.g. "Dagger", "Sword").
 
 ## Verificação manual / Manual verification
 
